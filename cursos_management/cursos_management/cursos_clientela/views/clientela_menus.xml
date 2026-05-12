@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_clientela_partners"
+              name="Toda la clientela"
+              parent="cursos_management.menu_curso_root"
+              action="cursos_clientela.action_clientela_partners"
+              sequence="11"/>
+</odoo>

@@ -1,0 +1,233 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    
+    <template id="lista_cursos_page" name="Cursos Disponibles">
+        </template>
+
+    <template id="detalle_curso_page" name="Detalle del Curso">
+        <t t-call="website.layout">
+            <div id="wrap" class="oe_structure oe_empty">
+                
+                <section class="s_picture pb24 overflow-hidden o_colored_level pt0" data-oe-shape-data="{&quot;shape&quot;:&quot;web_editor/Bold/01&quot;,&quot;colors&quot;:{&quot;c2&quot;:&quot;#FFFFFF&quot;},&quot;flip&quot;:[&quot;y&quot;]}" style="background-image: none;">
+                    <div class="o_we_shape o_web_editor_Bold_01" style="background-image: url(&quot;/web_editor/shape/web_editor%2FBold%2F01.svg?c2=%23FFFFFF&amp;flip=y&quot;); background-position: 50% 100%;"/>
+                    <div class="px-5 px-lg-0 container-fluid">
+                        <div class="row s_nb_column_fixed o_grid_mode" data-row-count="12">
+                            <div class="o_grid_item g-col-lg-12 g-height-2 col-lg-12 o_colored_level" style="grid-area: 1 / 1 / 3 / 13; z-index: 1;">
+                                <p style="text-align: center;"><br/></p>
+                            </div>
+                            <div class="o_colored_level o_grid_item g-col-lg-10 g-height-11 col-lg-10" style="text-align: center; z-index: 2; grid-area: 2 / 2 / 13 / 12;">
+                                <figure class="figure">
+                                    <img t-if="curso.image" t-att-src="image_data_uri(curso.image)" alt="Portada del curso" class="figure-img img-fluid img o_we_custom_image" style="width: 50% !important; border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.1);"/>
+                                </figure>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="s_three_columns pb120 o_colored_level pt0" data-oe-shape-data="{&quot;shape&quot;:&quot;web_editor/Bold/01&quot;,&quot;colors&quot;:{&quot;c2&quot;:&quot;#FFFFFF&quot;},&quot;flip&quot;:[&quot;x&quot;]}">
+                    <div class="o_we_shape o_web_editor_Bold_01" style="background-image: url(&quot;/web_editor/shape/web_editor%2FBold%2F01.svg?c2=%23FFFFFF&amp;flip=x&quot;); background-position: 50% 0%;"/>
+                    <div class="container">
+                        <div class="row d-flex align-items-stretch">
+                            
+                            <div class="s_col_no_bgcolor pt16 col-lg-7 pb0">
+                                <div class="card text-bg-white h-100 border-0">
+                                    <div class="card-body">
+                                        
+                                        <h3 class="card-title mb-3"><span style="font-size: 48px;"><font class="text-black"><t t-out="curso.name"/></font></span></h3>
+                                        <p class="card-title mb-4" t-if="curso.subtitle"><span style="font-size: 18px;"><font class="text-black"><em t-out="curso.subtitle"></em></font></span></p>
+                                        
+                                        <div class="card-text text-black mb-5" t-if="curso.description">
+                                            <t t-out="curso.description"/>
+                                        </div>
+
+                                        <t t-if="curso.target_audience and curso.target_audience != '&lt;p&gt;&lt;br&gt;&lt;/p&gt;'">
+                                            <h3 class="card-title mb-3"><span style="font-size: 40px;"><font class="text-black">A quién va dirigido</font></span></h3>
+                                            <div class="card-text text-black mb-5">
+                                                <t t-out="curso.target_audience"/>
+                                            </div>
+                                        </t>
+
+                                        <t t-if="curso.how_it_works and curso.how_it_works != '&lt;p&gt;&lt;br&gt;&lt;/p&gt;'">
+                                            <h3 class="card-title mb-3"><span style="font-size: 40px;"><font class="text-black">Cómo funciona</font></span></h3>
+                                            <div class="card-text text-black mb-5">
+                                                <t t-out="curso.how_it_works"/>
+                                            </div>
+                                        </t>
+
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="s_col_no_bgcolor pt16 pb16 col-lg-5">
+                                <div class="card text-bg-white h-100 border-0 shadow-sm" style="border-radius: 12px; padding: 20px;">
+                                    <div class="card-body">
+                                        
+                                        <p class="card-title text-black mb-2" style="font-size: 18px;">Modalidad <strong style="text-transform: capitalize;"><t t-out="curso.modality"/></strong></p>
+                                        <p class="card-title text-black mb-2" style="font-size: 18px;" t-if="curso.city">Lugar <strong><t t-out="curso.city"/></strong></p>
+                                        <p class="card-title text-black mb-2" style="font-size: 18px;" t-if="curso.price_info">Formación <strong><t t-out="curso.price_info"/></strong></p>
+                                        <p class="card-title text-black mb-2" style="font-size: 18px;" t-if="curso.schedule">Horario de <strong><t t-out="curso.schedule"/></strong></p>
+                                        <p class="card-title text-black mb-4" style="font-size: 18px;" t-if="curso.seats_limit_info">Plazas <strong><t t-out="curso.seats_limit_info"/></strong></p>
+                                        
+                                        <a t-attf-href="/cursos/#{slug(curso)}/inscripcion" class="btn btn-danger btn-lg btn-block w-100 font-weight-bold mb-5" style="background-color: #d11242; border-color: #d11242; font-size: 20px; padding: 12px 0;">
+                                            INSCRÍBETE
+                                        </a>
+
+                                        <t t-if="curso.session_ids">
+                                            <h3 class="card-title mb-4"><span style="font-size: 36px;"><font class="text-black">Calendario</font></span></h3>
+                                            <p class="card-text text-black mb-3">Las fechas y sesiones concretas son las siguientes:</p>
+                                            
+                                            <ul style="padding-left: 20px;">
+                                                <t t-foreach="curso.session_ids" t-as="session">
+                                                    <li class="mb-3">
+                                                        <b><font class="text-black"><t t-out="session.start" t-options='{"widget": "datetime", "format": "EEEE d de MMMM"}' style="text-transform: capitalize;"/>:</font></b>
+                                                        <font class="text-black"> <t t-out="session.name"/></font>
+                                                    </li>
+                                                </t>
+                                            </ul>
+                                            <p class="mt-4" t-if="curso.schedule">
+                                                <font class="text-black">Todas las sesiones serán en horario de <t t-out="curso.schedule"/>.</font>
+                                            </p>
+                                        </t>
+                                        
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </t>
+    </template>
+
+    <template id="formulario_inscripcion_page" name="Formulario Inscripcion Curso">
+        <t t-call="website.layout">
+            <div id="wrap" class="oe_structure">
+                <section class="py-5">
+                    <div class="container">
+                        <div class="row justify-content-center">
+                            <div class="col-lg-8">
+                                <h1 class="mb-2">Formulario de inscripción</h1>
+                                <p class="text-muted mb-4">
+                                    Curso:
+                                    <strong><t t-esc="curso.name"/></strong>
+                                </p>
+                                <form action="/curso/save_inscripcion" method="post" class="card shadow-sm p-4 js_curso_inscripcion_form" t-att-data-signature-required="curso.signature_required and '1' or '0'">
+                                    <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                                    <input type="hidden" name="course_id" t-att-value="curso.id"/>
+
+                                    <div class="mb-3">
+                                        <label class="form-label">Email</label>
+                                        <input type="email" name="email" class="form-control" required="required"/>
+                                    </div>
+
+                                    <t t-foreach="curso.extra_field_ids" t-as="question">
+                                        <div class="mb-3">
+                                            <label class="form-label">
+                                                <t t-esc="question.name"/>
+                                                <t t-if="question.is_required">*</t>
+                                            </label>
+
+                                            <t t-if="question.field_type == 'char'">
+                                                <input type="text" class="form-control" t-att-name="'extra_field_%s' % question.id" t-att-required="question.is_required and 'required' or None"/>
+                                            </t>
+                                            <t t-if="question.field_type == 'text'">
+                                                <textarea class="form-control" t-att-name="'extra_field_%s' % question.id" t-att-required="question.is_required and 'required' or None"></textarea>
+                                            </t>
+                                            <t t-if="question.field_type == 'date'">
+                                                <input type="date" class="form-control" t-att-name="'extra_field_%s' % question.id" t-att-required="question.is_required and 'required' or None"/>
+                                            </t>
+                                            <t t-if="question.field_type == 'selection'">
+                                                <select class="form-select" t-att-name="'extra_field_%s' % question.id" t-att-required="question.is_required and 'required' or None">
+                                                    <option value="">Selecciona una opción</option>
+                                                    <t t-foreach="question.option_ids" t-as="option">
+                                                        <option t-att-value="option.name"><t t-esc="option.name"/></option>
+                                                    </t>
+                                                </select>
+                                            </t>
+                                            <t t-if="question.field_type == 'boolean'">
+                                                <div class="form-check">
+                                                    <input type="checkbox" class="form-check-input" t-att-name="'extra_field_%s' % question.id"/>
+                                                </div>
+                                            </t>
+                                        </div>
+                                    </t>
+
+                                    <t t-if="curso.signature_required">
+                                        <div class="mb-3 js_signature_wrap">
+                                            <label class="form-label">Firma (obligatoria)</label>
+                                            <canvas class="js_signature_canvas" style="width:100%;height:200px;border:1px solid #ccc;border-radius:6px;"></canvas>
+                                            <input type="hidden" class="js_signature_b64" name="signature_b64"/>
+                                            <div class="mt-2">
+                                                <button type="button" class="btn btn-outline-secondary btn-sm js_signature_clear">Limpiar firma</button>
+                                            </div>
+                                            <small class="text-danger js_signature_error" style="display:none;">La firma es obligatoria.</small>
+                                        </div>
+                                    </t>
+
+                                    <button type="submit" class="btn btn-danger" style="background-color: #d11242; border-color: #d11242;">
+                                        Enviar inscripción
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </t>
+    </template>
+
+    <template id="inscripcion_ok_page" name="Inscripcion OK">
+        <t t-call="website.layout">
+            <div id="wrap" class="oe_structure">
+                <section class="py-5">
+                    <div class="container">
+                        <div class="row justify-content-center">
+                            <div class="col-lg-8 text-center">
+                                <h1 class="mb-3">Inscripción enviada</h1>
+                                <p class="lead">Tu solicitud para <strong><t t-esc="curso.name"/></strong> se ha enviado correctamente.</p>
+                                <a href="/" class="btn btn-danger mt-3" style="background-color: #d11242; border-color: #d11242;">Volver al inicio</a>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </t>
+    </template>
+
+    <template id="inscripcion_duplicada_page" name="Inscripcion Duplicada">
+        <t t-call="website.layout">
+            <div id="wrap" class="oe_structure">
+                <section class="py-5">
+                    <div class="container">
+                        <div class="row justify-content-center">
+                            <div class="col-lg-8 text-center">
+                                <h1 class="mb-3">Ya existe una inscripción</h1>
+                                <p class="lead">Ya tenemos una solicitud con este email para <strong><t t-esc="curso.name"/></strong>.</p>
+                                <a t-attf-href="/cursos/#{slug(curso)}" class="btn btn-primary mt-3">Volver al curso</a>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </t>
+    </template>
+
+    <template id="inscripcion_firma_obligatoria_page" name="Inscripcion Requiere Firma">
+        <t t-call="website.layout">
+            <div id="wrap" class="oe_structure">
+                <section class="py-5">
+                    <div class="container">
+                        <div class="row justify-content-center">
+                            <div class="col-lg-8 text-center">
+                                <h1 class="mb-3">Falta la firma</h1>
+                                <p class="lead">Este curso requiere firma obligatoria para completar la inscripción.</p>
+                                <a t-attf-href="/cursos/#{slug(curso)}/inscripcion" class="btn btn-primary mt-3">Volver al formulario</a>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </t>
+    </template>
+</odoo>

@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_curso_course" model="ir.actions.act_window">
+        <field name="name">Cursos</field>
+        <field name="res_model">curso.management.course</field>
+        <field name="view_mode">tree,form</field>
+        <field name="view_id" ref="cursos_management.view_curso_course_tree"/>
+        <field name="views" eval="[(ref('cursos_management.view_curso_course_tree'), 'tree'), (ref('cursos_management.view_curso_course_form'), 'form')]"/>
+    </record>
+
+    <record id="action_curso_registration" model="ir.actions.act_window">
+        <field name="name">Inscripciones</field>
+        <field name="res_model">curso.management.registration</field>
+        <field name="view_mode">tree,form</field>
+        <field name="view_id" ref="cursos_management.view_curso_registration_tree"/>
+        <field name="views" eval="[(ref('cursos_management.view_curso_registration_tree'), 'tree'), (ref('cursos_management.view_registration_form_clean'), 'form')]"/>
+    </record>
+
+    <record id="action_curso_confirmations" model="ir.actions.act_window">
+        <field name="name">Confirmaciones</field>
+        <field name="res_model">curso.management.course</field>
+        <field name="view_mode">tree,form</field>
+        <field name="view_id" ref="cursos_management.view_curso_course_confirmations_tree"/>
+        <field name="views" eval="[(ref('cursos_management.view_curso_course_confirmations_tree'), 'tree'), (ref('cursos_management.view_curso_course_confirmations_form'), 'form')]"/>
+        <field name="context">{}</field>
+    </record>
+
+    <record id="action_analysis_by_course" model="ir.actions.act_window">
+        <field name="name">Inscripciones por Curso</field>
+        <field name="res_model">curso.management.registration</field>
+        <field name="view_mode">graph,pivot</field>
+        <field name="context">{
+            'search_default_groupby_course': 1,
+            'graph_mode': 'bar'
+        }</field>
+    </record>
+
+    <record id="action_analysis_by_tag" model="ir.actions.act_window">
+        <field name="name">Inscripciones por Etiqueta</field>
+        <field name="res_model">curso.management.registration</field>
+        <field name="view_mode">graph,pivot</field>
+        <field name="context">{
+            'search_default_groupby_tag': 1,
+            'graph_mode': 'pie'
+        }</field>
+    </record>
+
+    <record id="action_curso_tags" model="ir.actions.act_window">
+        <field name="name">Etiquetas de Cursos</field>
+        <field name="res_model">curso.management.tag</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+</odoo>

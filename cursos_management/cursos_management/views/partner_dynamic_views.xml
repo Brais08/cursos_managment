@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_curso_partner_dynamic_field_tree" model="ir.ui.view">
+        <field name="name">curso.partner.dynamic.field.tree</field>
+        <field name="model">curso.partner.dynamic.field</field>
+        <field name="arch" type="xml">
+            <tree string="Campos de contacto">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="label"/>
+                <field name="field_type"/>
+                <field name="available_contact"/>
+                <field name="available_company"/>
+                <field name="course_count" string="Cursos"/>
+                <field name="active"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_curso_partner_dynamic_field_form" model="ir.ui.view">
+        <field name="name">curso.partner.dynamic.field.form</field>
+        <field name="model">curso.partner.dynamic.field</field>
+        <field name="arch" type="xml">
+            <form string="Campo de contacto">
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_courses"
+                                type="object"
+                                class="oe_stat_button"
+                                icon="fa-graduation-cap"
+                                attrs="{'invisible': [('course_count', '=', 0)]}">
+                            <field name="course_count" widget="statinfo" string="Cursos"/>
+                        </button>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="name" placeholder="ej. nivel_estudios"/>
+                            <field name="label"/>
+                            <field name="field_type"/>
+                            <field name="sequence"/>
+                            <field name="active"/>
+                        </group>
+                        <group string="Usar en">
+                            <field name="available_contact"/>
+                            <field name="available_company"/>
+                        </group>
+                    </group>
+                    <group string="Opciones (solo tipo «Lista de opciones»)" attrs="{'invisible': [('field_type', '!=', 'selection')]}">
+                        <field name="option_ids" nolabel="1">
+                            <tree editable="bottom">
+                                <field name="sequence" widget="handle"/>
+                                <field name="name"/>
+                            </tree>
+                        </field>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_curso_partner_dynamic_value_tree" model="ir.ui.view">
+        <field name="name">curso.partner.dynamic.value.tree</field>
+        <field name="model">curso.partner.dynamic.value</field>
+        <field name="arch" type="xml">
+            <tree string="Valores">
+                <field name="field_id" string="Campo"/>
+                <field name="field_type" invisible="1"/>
+                <field name="display_value" string="Valor"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="action_curso_partner_dynamic_field" model="ir.actions.act_window">
+        <field name="name">Campos de contacto</field>
+        <field name="res_model">curso.partner.dynamic.field</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <!-- Form view para editar un valor dinámico desde el formulario de contacto -->
+    <record id="view_curso_partner_dynamic_value_form" model="ir.ui.view">
+        <field name="name">curso.partner.dynamic.value.form</field>
+        <field name="model">curso.partner.dynamic.value</field>
+        <field name="arch" type="xml">
+            <form string="Editar campo personalizado">
+                <group>
+                    <field name="field_id"
+                           string="Campo"
+                           options="{'no_create': True}"
+                           readonly="1"/>
+                    <field name="field_type" invisible="1"/>
+                    <!-- Selección: desplegable nativo con las opciones del catálogo -->
+                    <field name="value_option_id"
+                           string="Opción"
+                           domain="[('field_id', '=', field_id)]"
+                           attrs="{'invisible': [('field_type', '!=', 'selection')],
+                                   'required': [('field_type', '=', 'selection')]}"/>
+                    <field name="value_char"
+                           string="Texto"
+                           attrs="{'invisible': [('field_type', '!=', 'char')],
+                                   'required': [('field_type', '=', 'char')]}"/>
+                    <field name="value_text"
+                           string="Texto largo"
+                           attrs="{'invisible': [('field_type', '!=', 'text')],
+                                   'required': [('field_type', '=', 'text')]}"/>
+                    <field name="value_boolean"
+                           string="Sí / No"
+                           attrs="{'invisible': [('field_type', '!=', 'boolean')]}"/>
+                    <field name="value_date"
+                           string="Fecha"
+                           attrs="{'invisible': [('field_type', '!=', 'date')],
+                                   'required': [('field_type', '=', 'date')]}"/>
+                </group>
+            </form>
+        </field>
+    </record>
+
+</odoo>

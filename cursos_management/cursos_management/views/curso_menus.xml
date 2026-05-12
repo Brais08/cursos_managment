@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_curso_root" 
+              name="Gestión de Cursos" 
+              web_icon="cursos_management,static/description/icon.png"/>
+    
+    <menuitem id="menu_curso_main" 
+              name="Cursos" 
+              parent="menu_curso_root" 
+              action="action_curso_course" 
+              sequence="10"/>
+
+    <menuitem id="menu_curso_partner_dynamic_fields"
+              name="Campos de contacto"
+              parent="menu_curso_root"
+              action="action_curso_partner_dynamic_field"
+              sequence="12"/>
+
+    <menuitem id="menu_curso_confirmations"
+              name="Confirmaciones"
+              parent="menu_curso_root"
+              action="action_curso_confirmations"
+              sequence="15"/>
+
+    <menuitem id="menu_curso_analysis_root" 
+              name="Análisis" 
+              parent="menu_curso_root" 
+              sequence="30"/>
+
+    <menuitem id="menu_curso_analysis_course" 
+              name="Gráfica por Cursos" 
+              parent="menu_curso_analysis_root" 
+              action="action_analysis_by_course"
+              sequence="10"/>
+
+    <menuitem id="menu_curso_analysis_tag" 
+              name="Gráfica por Etiquetas" 
+              parent="menu_curso_analysis_root" 
+              action="action_analysis_by_tag"
+              sequence="20"/>
+
+    <menuitem id="menu_curso_tags_root" 
+              name="Etiquetas" 
+              parent="menu_curso_root" 
+              action="action_curso_tags" 
+              sequence="40"/>
+</odoo>

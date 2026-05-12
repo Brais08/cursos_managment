@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="email_template_registration_confirmation" model="mail.template">
+        <field name="name">Cliente: Confirmación Curso</field>
+        <field name="model_id" ref="cursos_management.model_curso_management_registration"/>
+        <field name="subject">Confirmación: {{ object.course_id.name }}</field>
+        <field name="email_to">{{ object.email }}</field>
+        <field name="body_html" type="html">
+            <p>Hola <t t-out="object.name"/>,</p>
+            <p>Tu inscripción al curso <strong><t t-out="object.course_id.name"/></strong> ha sido <strong>confirmada</strong>.</p>
+            <p>Gracias por inscribirte.</p>
+        </field>
+    </record>
+
+    <!-- v2: evita plantillas legacy en DB con instructor_id -->
+    <record id="email_template_registration_confirmation_v2" model="mail.template">
+        <field name="name">Cliente: Confirmación Curso (v2)</field>
+        <field name="model_id" ref="cursos_management.model_curso_management_registration"/>
+        <field name="subject">Confirmación: {{ object.course_id.name }}</field>
+        <field name="email_from">{{ (object.course_id.docente_id.email_formatted or user.email_formatted) }}</field>
+        <field name="email_to">{{ object.email }}</field>
+        <field name="body_html" type="html">
+            <p>Hola <t t-out="object.name"/>,</p>
+            <p>Tu inscripción al curso <strong><t t-out="object.course_id.name"/></strong> ha sido <strong>confirmada</strong>.</p>
+            <p>Gracias por inscribirte.</p>
+        </field>
+    </record>
+
+    <record id="email_template_registration_rejection" model="mail.template">
+        <field name="name">Cliente: Rechazo Curso</field>
+        <field name="model_id" ref="cursos_management.model_curso_management_registration"/>
+        <field name="subject">Inscripción no aceptada: {{ object.course_id.name }}</field>
+        <field name="email_to">{{ object.email }}</field>
+        <field name="body_html" type="html">
+            <p>Hola <t t-out="object.name"/>,</p>
+            <p>Tu solicitud de inscripción al curso <strong><t t-out="object.course_id.name"/></strong> ha sido <strong>rechazada</strong>.</p>
+            <p>Si necesitas más información, responde a este email.</p>
+        </field>
+    </record>
+
+    <record id="email_template_registration_rejection_v2" model="mail.template">
+        <field name="name">Cliente: Rechazo Curso (v2)</field>
+        <field name="model_id" ref="cursos_management.model_curso_management_registration"/>
+        <field name="subject">Inscripción no aceptada: {{ object.course_id.name }}</field>
+        <field name="email_from">{{ (object.course_id.docente_id.email_formatted or user.email_formatted) }}</field>
+        <field name="email_to">{{ object.email }}</field>
+        <field name="body_html" type="html">
+            <p>Hola <t t-out="object.name"/>,</p>
+            <p>Tu solicitud de inscripción al curso <strong><t t-out="object.course_id.name"/></strong> ha sido <strong>rechazada</strong>.</p>
+            <p>Si necesitas más información, responde a este email.</p>
+        </field>
+    </record>
+
+    <record id="email_template_registration_received" model="mail.template">
+        <field name="name">Cliente: Inscripción Recibida</field>
+        <field name="model_id" ref="cursos_management.model_curso_management_registration"/>
+        <field name="subject">Solicitud recibida para {{ object.course_id.name }}</field>
+        <field name="email_from">{{ object.course_id.responsable_email or user.email_formatted }}</field>
+        <field name="email_to">{{ object.email }}</field>
+        <field name="body_html" type="html">
+<div style="margin: 0px; padding: 0px;">
+    <p style="margin: 0px; padding: 0px; font-size: 13px;">
+        Hola <t t-out="object.name"/>,<br/><br/>
+        Enhorabuena por dar el paso de seguir formándote.<br/><br/>
+        Hemos recibido correctamente tus datos para participar en la formación <strong><t t-out="object.course_id.name"/></strong>. Una vez revisada tu solicitud, nos pondremos en contacto contigo para informarte sobre los siguientes pasos.<br/><br/>
+        Resumen de la formación:<br/>
+        <ul>
+            <li><strong>Curso:</strong> <t t-out="object.course_id.name"/></li>
+            <li><strong>Modalidad:</strong> 
+                <t t-if="object.course_id.modality == 'presencial'">Presencial</t>
+                <t t-elif="object.course_id.modality == 'online'">Online</t>
+                <t t-elif="object.course_id.modality == 'mixta'">Mixta</t>
+            </li>
+            <li><strong>Fecha prevista:</strong> <t t-if="object.course_id.date_start"><t t-out="format_date(object.course_id.date_start)"/></t><t t-if="object.course_id.date_end"> al <t t-out="format_date(object.course_id.date_end)"/></t></li>
+            <li><strong>Horario:</strong> <t t-out="object.course_id.schedule"/></li>
+            <li><strong>Lugar:</strong> <t t-if="object.course_id.location"><t t-out="object.course_id.location"/>, </t><t t-out="object.course_id.city"/></li>
+        </ul><br/>
+        Este correo confirma únicamente que hemos recibido tu solicitud de participación, no la asignación definitiva de plaza.<br/><br/>
+        Para cualquier consulta, puedes escribirnos a formacion@camaramenorca.com o contactarnos en el +34 747 85 31 07 por teléfono o WhatsApp.<br/><br/>
+        Un saludo,<br/>
+        Equipo de Formación<br/>
+        Cámara de Comercio de Menorca
+    </p>
+</div>
+        </field>
+    </record>
+
+    <record id="email_template_admin_notification" model="mail.template">
+        <field name="name">Admin: Nueva Inscripción</field>
+        <field name="model_id" ref="cursos_management.model_curso_management_registration"/>
+        <field name="subject">NUEVO ALUMNO: {{ object.course_id.name }}</field>
+        <field name="email_to">{{ ctx.get('dynamic_to') }}</field>
+        <field name="body_html" type="html">
+            <p>Se ha registrado un nuevo alumno: <t t-out="object.name"/> <t t-out="object.surname"/></p>
+        </field>
+    </record>
+</odoo>

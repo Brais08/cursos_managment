@@ -1,0 +1,294 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_curso_course_tree" model="ir.ui.view">
+        <field name="name">curso.management.course.tree</field>
+        <field name="model">curso.management.course</field>
+        <field name="arch" type="xml">
+            <tree string="Cursos">
+                <field name="name"/>
+                <field name="docente_id"/>
+                <field name="date_start"/>
+                <field name="date_end"/>
+                <field name="seats_limit"/>
+                <field name="seats_available"/>
+                <field name="active"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_curso_registration_tree" model="ir.ui.view">
+        <field name="name">curso.management.registration.tree</field>
+        <field name="model">curso.management.registration</field>
+        <field name="arch" type="xml">
+            <tree string="Inscripciones">
+                <field name="course_id"/>
+                <field name="state"/>
+                <field name="name"/>
+                <field name="surname"/>
+                <field name="email"/>
+                <field name="phone"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_registration_search" model="ir.ui.view">
+        <field name="name">curso.management.registration.search</field>
+        <field name="model">curso.management.registration</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="course_id"/>
+                <field name="tag_ids"/>
+                <group expand="1" string="Agrupar por">
+                    <filter string="Curso" name="groupby_course" context="{'group_by': 'course_id'}"/>
+                    <filter string="Etiquetas" name="groupby_tag" context="{'group_by': 'tag_ids'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_curso_registration_graph" model="ir.ui.view">
+        <field name="name">curso.management.registration.graph</field>
+        <field name="model">curso.management.registration</field>
+        <field name="arch" type="xml">
+            <graph string="Análisis" sample="1">
+                <field name="course_id"/> 
+                <field name="registration_count" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="view_curso_registration_pivot" model="ir.ui.view">
+        <field name="name">curso.management.registration.pivot</field>
+        <field name="model">curso.management.registration</field>
+        <field name="arch" type="xml">
+            <pivot string="Tabla de Análisis">
+                <field name="tag_ids" type="row"/>
+                <field name="course_id" type="col"/>
+                <field name="registration_count" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <!-- Formulario de ALTA/EDICIÓN de curso (menú Cursos). No mezclar con confirmaciones. -->
+    <record id="view_curso_course_form" model="ir.ui.view">
+        <field name="name">curso.management.course.form</field>
+        <field name="model">curso.management.course</field>
+        <field name="priority">10</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="%(action_curso_registration)d" type="action" string="Ver Inscritos" class="oe_highlight"/>
+                </header>
+                <sheet>
+                    <field name="image" widget="image" class="oe_avatar"/>
+                    <div class="oe_title">
+                        <label for="name" class="oe_edit_only"/>
+                        <h1><field name="name" placeholder="Ej. Curso de Odoo Avanzado"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="docente_id"/>
+                            <field name="tag_ids" widget="many2many_tags" options="{'color_field': 'color'}"/>
+                            <field name="responsable_email" required="1"/>
+                            <field name="boss_email" invisible="1"/>
+                            <field name="crm_team_id" options="{'no_create': False}"/>
+                        </group>
+                        <group>
+                            <field name="date_start"/>
+                            <field name="date_end"/>
+                            <field name="seats_limit"/>
+                            <field name="seats_available" readonly="1"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Descripción">
+                            <field name="description" widget="html" placeholder="Texto que verán en la web en la ficha del curso"/>
+                        </page>
+                        <page string="Sesiones">
+                            <field name="session_ids">
+                                <tree editable="bottom">
+                                    <field name="name"/><field name="start"/><field name="stop"/>
+                                </tree>
+                            </field>
+                        </page>
+                        <page string="Campos del formulario">
+                            <field name="extra_field_ids">
+                                <tree editable="bottom">
+                                    <field name="linked_partner_field_id" optional="show"/>
+                                    <field name="name" attrs="{'readonly': [('linked_partner_field_id', '!=', False)]}"/>
+                                    <field name="field_type" attrs="{'readonly': [('linked_partner_field_id', '!=', False)]}"/>
+                                    <field name="is_required"/>
+                                    <button name="action_configure_options" type="object" icon="fa-cog" title="Opciones" attrs="{'invisible': ['|', ('field_type', '!=', 'selection'), ('linked_partner_field_id', '!=', False)]}"/>
+                                </tree>
+                            </field>
+                        </page>
+                        <page string="Campos de contacto (inscripción web)">
+                            <field name="partner_dynamic_field_ids" widget="many2many_tags" options="{'no_create': True}"/>
+                            <p class="text-muted">Definiciones reutilizables (menú Campos de contacto). Se guardan en el contacto y no se duplican entre cursos.</p>
+                        </page>
+                        <page string="Firma">
+                            <group>
+                                <field name="signature_required"/>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_registration_form_clean" model="ir.ui.view">
+        <field name="name">curso.management.registration.form</field>
+        <field name="model">curso.management.registration</field>
+        <field name="priority">16</field>
+        <field name="arch" type="xml">
+            <form string="Inscripción">
+                <header>
+                    <button name="action_confirm" type="object" string="Confirmar" class="btn-primary" attrs="{'invisible': [('state', '!=', 'pending')]}"/>
+                    <button name="action_reject" type="object" string="Rechazar" class="btn-secondary" attrs="{'invisible': [('state', '!=', 'pending')]}"/>
+                    <button name="action_hold" type="object" string="Dejar en espera" class="btn-secondary" attrs="{'invisible': [('state', '!=', 'pending')]}"/>
+                    <field name="state" widget="statusbar" statusbar_visible="pending,confirmed,rejected"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="partner_id"/>
+                            <field name="name"/>
+                            <field name="surname"/>
+                        </group>
+                        <group>
+                            <field name="course_id"/>
+                            <field name="email"/>
+                            <field name="tag_ids" widget="many2many_tags" options="{'color_field': 'color'}"/>
+                        </group>
+                    </group>
+                    <group string="Datos del formulario">
+                        <field name="phone"/>
+                    </group>
+                    <group string="Firma">
+                        <field name="signature_image" widget="signature" string="Firma"/>
+                        <field name="signature_signed_on"/>
+                    </group>
+                    <group string="Respuestas del formulario">
+                        <field name="answer_ids">
+                            <tree>
+                                <field name="question_name"/>
+                                <field name="value"/>
+                            </tree>
+                        </field>
+                    </group>
+                    <group string="Datos globales del contacto"
+                           attrs="{'invisible': [('partner_id', '=', False)]}">
+                        <p class="text-muted" style="margin-bottom:8px;">
+                            Campos dinámicos guardados en el perfil del contacto
+                            al hacer la inscripción.
+                        </p>
+                        <field name="partner_dynamic_value_ids" nolabel="1" readonly="1">
+                            <tree string="Datos del contacto">
+                                <field name="field_id" string="Campo"/>
+                                <field name="display_value" string="Valor"/>
+                            </tree>
+                        </field>
+                    </group>
+                </sheet>
+            </form>
+
+        </field>
+    </record>
+
+    <!-- Confirmaciones: lista de cursos → solo solicitudes pendientes → detalle con Confirmar / Rechazar / Dejar en espera. -->
+    <record id="view_curso_course_confirmations_tree" model="ir.ui.view">
+        <field name="name">curso.management.course.confirmations.tree</field>
+        <field name="model">curso.management.course</field>
+        <field name="priority">90</field>
+        <field name="arch" type="xml">
+            <tree string="Cursos">
+                <field name="name"/>
+                <field name="seats_available"/>
+                <field name="seats_limit"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_curso_course_confirmations_form" model="ir.ui.view">
+        <field name="name">curso.management.course.confirmations.form</field>
+        <field name="model">curso.management.course</field>
+        <field name="priority">90</field>
+        <field name="arch" type="xml">
+            <form string="Confirmaciones">
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name" readonly="1"/></h1>
+                    </div>
+                    <group string="Plazas">
+                        <field name="seats_available" readonly="1"/>
+                        <field name="seats_limit" readonly="1"/>
+                    </group>
+                    <separator string="Solicitudes pendientes"/>
+                    <field name="registration_ids" nolabel="1" domain="[('state', '=', 'pending')]" context="{'default_course_id': active_id, 'default_state': 'pending'}" options="{'no_create': True}">
+                        <tree string="Pendientes" decoration-info="state=='pending'">
+                            <field name="state"/>
+                            <field name="name"/>
+                            <field name="surname"/>
+                            <field name="email"/>
+                            <field name="phone" optional="hide"/>
+                        </tree>
+                        <form string="Inscripción">
+                            <header>
+                                <button name="action_confirm" type="object" string="Confirmar" class="btn-primary" attrs="{'invisible': [('state', '!=', 'pending')]}"/>
+                                <button name="action_reject" type="object" string="Rechazar" class="btn-secondary" attrs="{'invisible': [('state', '!=', 'pending')]}"/>
+                                <button name="action_hold" type="object" string="Dejar en espera" class="btn-secondary" attrs="{'invisible': [('state', '!=', 'pending')]}"/>
+                                <field name="state" widget="statusbar" statusbar_visible="pending,confirmed,rejected"/>
+                            </header>
+                            <sheet>
+                                <field name="course_id" invisible="1"/>
+                                <group string="Datos del solicitante">
+                                    <group>
+                                        <field name="partner_id" readonly="1"/>
+                                        <field name="name" readonly="1"/>
+                                        <field name="surname" readonly="1"/>
+                                    </group>
+                                    <group>
+                                        <field name="email" readonly="1"/>
+                                        <field name="phone" readonly="1"/>
+                                        <field name="tag_ids" widget="many2many_tags" options="{'color_field': 'color'}" readonly="1"/>
+                                    </group>
+                                </group>
+                                <group string="Respuestas del formulario">
+                                    <field name="answer_ids" nolabel="1" readonly="1">
+                                        <tree>
+                                            <field name="question_name"/>
+                                            <field name="value"/>
+                                        </tree>
+                                    </field>
+                                </group>
+                            </sheet>
+                        </form>
+                    </field>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_curso_extra_field_options_only_form" model="ir.ui.view">
+        <field name="name">curso.management.extra_field.options.form</field>
+        <field name="model">curso.management.extra_field</field>
+        <field name="arch" type="xml">
+            <form string="Opciones">
+                <sheet>
+                    <h1><field name="name" readonly="1"/></h1>
+                    <field name="option_ids">
+                        <tree editable="bottom">
+                            <field name="name"/>
+                        </tree>
+                    </field>
+                </sheet>
+                <footer>
+                    <button string="GUARDAR" class="btn-primary" special="save"/>
+                    <button string="CANCELAR" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+</odoo>

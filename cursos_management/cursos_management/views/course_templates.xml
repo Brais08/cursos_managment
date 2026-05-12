@@ -1,0 +1,155 @@
+<odoo>
+
+    <template id="course_detail_template" name="Course Detail">
+        <t t-call="website.layout">
+
+            <!-- CSS -->
+            <style>
+                .btn-especial-rojo {
+                    background-color: #BE1233 !important;
+                    color: white !important;
+                    border-radius: 50px !important;
+                    padding: 12px 30px !important;
+                    font-weight: bold !important;
+                    text-transform: uppercase;
+                    border: none !important;
+                    display: inline-flex;
+                    align-items: center;
+                    justify-content: center;
+                    transition: 0.3s;
+                    text-decoration: none !important;
+                }
+
+                .btn-especial-rojo:hover {
+                    background-color: #900d26 !important;
+                    transform: scale(1.05);
+                    color: white !important;
+                }
+
+                .accordion-button {
+                    font-weight: bold;
+                }
+
+                .accordion-item {
+                    border-radius: 10px;
+                    overflow: hidden;
+                }
+            </style>
+
+            <div id="wrap" class="oe_structure">
+
+                <!-- IMAGEN -->
+                <section class="s_picture pb24 overflow-hidden pt0">
+                    <div class="container text-center">
+                        <t t-if="course.image">
+                            <img t-att-src="'/web/image/%s/%s/image' % (course._name, course.id)"
+                                 class="img-fluid"
+                                 style="width:50%;"/>
+                        </t>
+                    </div>
+                </section>
+
+                <!-- CONTENIDO -->
+                <section class="pb120 pt0">
+                    <div class="container">
+                        <div class="row">
+
+                            <!-- IZQUIERDA -->
+                            <div class="col-lg-6">
+
+                                <h3>
+                                    <t t-esc="course.name"/>
+                                </h3>
+
+                                <p>
+                                    <em><t t-esc="course.subtitle"/></em>
+                                </p>
+
+                                <t t-if="course.show_description">
+                                    <p><t t-esc="course.description"/></p>
+                                </t>
+
+                                <t t-if="course.show_target_audience">
+                                    <h3>A quién va dirigido</h3>
+                                    <p><t t-esc="course.target_audience"/></p>
+                                </t>
+
+                                <t t-if="course.show_how_it_works">
+                                    <h3>Cómo funciona</h3>
+                                    <div t-raw="course.how_it_works"/>
+                                </t>
+
+                            </div>
+
+                            <!-- DERECHA -->
+                            <div class="col-lg-6">
+
+                                <p>Modalidad <strong><t t-esc="course.modality"/></strong></p>
+                                <p>Lugar <strong><t t-esc="course.location"/></strong></p>
+                                <p>Formación <strong><t t-esc="course.price_info"/></strong></p>
+                                <p>Horario <strong><t t-esc="course.schedule"/></strong></p>
+                                <p>Plazas <strong><t t-esc="course.slots"/></strong></p>
+
+                                <a t-att-href="course.registration_url or '#'" class="btn-especial-rojo">
+                                    INSCRÍBETE
+                                </a>
+
+                                <!-- CALENDARIO -->
+                                <t t-if="course.show_calendar">
+                                    <h3 class="mt-4">Calendario</h3>
+                                    <div t-raw="course.calendar_html"/>
+                                </t>
+
+                            </div>
+
+                        </div>
+                    </div>
+                </section>
+
+                <!-- FAQ -->
+                <t t-if="course.show_faq and course.faq_ids">
+                    <section class="mt-5">
+                        <div class="container">
+
+                            <h3>Preguntas frecuentes</h3>
+
+                            <div class="accordion" id="faqAccordion">
+
+                                <t t-foreach="course.faq_ids" t-as="faq" t-index="i">
+
+                                    <div class="accordion-item mb-2">
+                                        <h2 class="accordion-header">
+                                            <button class="accordion-button collapsed"
+                                                    type="button"
+                                                    data-bs-toggle="collapse"
+                                                    t-att-data-bs-target="'#faq_' + str(i)">
+                                                
+                                                <t t-esc="faq.question"/>
+                                            </button>
+                                        </h2>
+
+                                        <div t-att-id="'faq_' + str(i)"
+                                             class="accordion-collapse collapse"
+                                             data-bs-parent="#faqAccordion">
+
+                                            <div class="accordion-body">
+                                                <t t-esc="faq.answer"/>
+                                            </div>
+
+                                        </div>
+                                    </div>
+
+                                </t>
+
+                            </div>
+
+                        </div>
+                    </section>
+                </t>
+
+            </div>
+
+        </t>
+    </template>
+
+</odoo>

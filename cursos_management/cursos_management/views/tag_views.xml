@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_curso_tag_tree" model="ir.ui.view">
+        <field name="name">curso.management.tag.tree</field>
+        <field name="model">curso.management.tag</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="color" widget="color_picker"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_curso_tag_form" model="ir.ui.view">
+        <field name="name">curso.management.tag.form</field>
+        <field name="model">curso.management.tag</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="color" widget="color_picker"/>
+                    </group>
+                    <notebook>
+                        <page string="Cursos con esta etiqueta">
+                            <field name="course_ids" readonly="1">
+                                <tree>
+                                    <field name="name"/>
+                                    <field name="docente_id"/>
+                                    <field name="seats_available"/>
+                                </tree>
+                            </field>
+                        </page>
+                        <page string="Contactos con esta etiqueta">
+                            <field name="partner_ids" readonly="1">
+                                <tree>
+                                    <field name="name"/>
+                                    <field name="email"/>
+                                    <field name="phone"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_curso_tags" model="ir.actions.act_window">
+        <field name="name">Etiquetas de Cursos</field>
+        <field name="res_model">curso.management.tag</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+</odoo>

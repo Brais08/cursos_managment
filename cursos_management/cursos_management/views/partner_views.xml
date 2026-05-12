@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_partner_form_inherit_curso" model="ir.ui.view">
+        <field name="name">res.partner.form.inherit.curso</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="Campos personalizados">
+                    <field name="curso_dynamic_value_ids"
+                           context="{'default_partner_id': active_id}">
+                        <!-- Tree limpio: solo campo + valor calculado -->
+                        <tree string="Campos personalizados">
+                            <field name="field_id" string="Campo"
+                                   options="{'no_create': True, 'no_open': True}"
+                                   readonly="1"/>
+                            <field name="display_value" string="Valor" readonly="1"/>
+                        </tree>
+                        <!-- Form dialog con el widget correcto según el tipo -->
+                        <form string="Editar campo personalizado">
+                            <group>
+                                <field name="field_id"
+                                       string="Campo"
+                                       options="{'no_create': True}"
+                                       readonly="1"/>
+                                <field name="field_type" invisible="1"/>
+                                <!-- Selección: desplegable nativo con opciones del catálogo -->
+                                <field name="value_option_id"
+                                       string="Opción"
+                                       domain="[('field_id', '=', field_id)]"
+                                       attrs="{'invisible': [('field_type', '!=', 'selection')],
+                                               'required': [('field_type', '=', 'selection')]}"/>
+                                <field name="value_char"
+                                       string="Texto"
+                                       attrs="{'invisible': [('field_type', '!=', 'char')],
+                                               'required': [('field_type', '=', 'char')]}"/>
+                                <field name="value_text"
+                                       string="Texto largo"
+                                       attrs="{'invisible': [('field_type', '!=', 'text')],
+                                               'required': [('field_type', '=', 'text')]}"/>
+                                <field name="value_boolean"
+                                       string="Sí / No"
+                                       attrs="{'invisible': [('field_type', '!=', 'boolean')]}"/>
+                                <field name="value_date"
+                                       string="Fecha"
+                                       attrs="{'invisible': [('field_type', '!=', 'date')],
+                                               'required': [('field_type', '=', 'date')]}"/>
+                            </group>
+                        </form>
+                    </field>
+                </page>
+
+                <page string="Datos de Cursos">
+                    <group>
+                        <field name="curso_tag_ids" widget="many2many_tags" options="{'color_field': 'color'}"/>
+                    </group>
+                    <field name="curso_answer_ids">
+                        <tree editable="bottom">
+                            <field name="question_name"/>
+                            <field name="value" placeholder="NULL"/>
+                        </tree>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>
